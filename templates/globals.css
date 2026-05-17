@@ -1,0 +1,134 @@
+/**
+ * Varna Health — globals.css
+ *
+ * Drop in as `app/globals.css` in the new Next.js project.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap");
+/* Geist + Geist Mono — install via `npm install geist`, import in app/layout.tsx */
+
+:root {
+  --bg-canvas: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #FDF4E6;
+  --border: #EAE5DC;
+
+  --ink: #1A1A1A;
+  --ink-secondary: #787774;
+  --ink-tertiary: #A8A29E;
+
+  --cta: #A85816;
+  --cta-hover: #8B4513;
+  --whatsapp: #25D366;
+  --wa-dark: #075E54;
+  --wa-chat: #ECE5DD;
+
+  --mint-bg: #E8F5E9;
+  --mint-ink: #2E7D32;
+  --coral-bg: #FFEBE6;
+  --coral-ink: #C62828;
+  --honey-bg: #FFF8E1;
+  --honey-ink: #F57C00;
+  --sky-bg: #E3F2FD;
+  --sky-ink: #1565C0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  font-family: "Geist", "SF Pro Display", -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Newsreader serif for headlines */
+h1, h2, h3, .serif {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--mint-bg);
+  color: var(--mint-ink);
+}
+
+@layer components {
+  /* Primary CTA — deep amber */
+  .btn-primary {
+    @apply inline-flex items-center justify-center
+           bg-cta text-white
+           rounded-card px-6 py-3
+           text-base font-medium
+           transition-all duration-hover ease-out-expo
+           hover:bg-cta-hover active:scale-[0.98];
+  }
+
+  /* WhatsApp CTA */
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center
+           bg-whatsapp text-white
+           rounded-card px-6 py-3
+           text-base font-medium
+           transition-all duration-hover ease-out-expo
+           hover:brightness-105 active:scale-[0.98];
+  }
+
+  /* Pastel badges */
+  .badge {
+    @apply inline-flex items-center
+           rounded-full px-3 py-1
+           text-tag font-medium uppercase tracking-wider;
+  }
+  .badge-mint  { @apply badge bg-mint-bg text-mint-ink; }
+  .badge-coral { @apply badge bg-coral-bg text-coral-ink; }
+  .badge-honey { @apply badge bg-honey-bg text-honey-ink; }
+
+  /* Card */
+  .card {
+    @apply bg-surface border border-border rounded-card-lg p-6
+           transition-shadow duration-hover ease-out-expo
+           hover:shadow-lift;
+  }
+
+  /* Section padding */
+  .section {
+    @apply py-section md:py-section-lg;
+  }
+
+  /* Content container */
+  .container-content {
+    @apply mx-auto max-w-content px-5 md:px-8;
+  }
+}
+
+/* Scroll-entry animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}

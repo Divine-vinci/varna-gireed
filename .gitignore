@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Production
+*.tsbuildinfo
+next-env.d.ts
+
+# Env files (NEVER commit secrets)
+.env
+.env*.local
+.env.production
+.env.development
+
+# Vercel
+.vercel
+
+# Debug / logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+logs/
+
+# Editor / OS
+.DS_Store
+*.pem
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Scratch / private notes
+*.scratch
+SCRATCH.md
+TODO.local.md
+
+# Large reference assets we don't ship
+assets/raw/

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varna Health — GiREED Capsules — Visual Wireframe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-canvas: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #FDF4E6;
+  --border: #EAE5DC;
+  --ink: #1A1A1A;
+  --ink-secondary: #787774;
+  --ink-tertiary: #A8A29E;
+  --cta: #A85816;
+  --cta-hover: #8B4513;
+  --whatsapp: #25D366;
+  --wa-dark: #075E54;
+  --wa-chat: #ECE5DD;
+  --mint-bg: #E8F5E9;
+  --mint-ink: #2E7D32;
+  --coral-bg: #FFEBE6;
+  --coral-ink: #C62828;
+  --honey-bg: #FFF8E1;
+  --honey-ink: #F57C00;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  font-family: 'Geist', -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: 'Newsreader', Georgia, serif; letter-spacing: -0.015em; line-height: 1.1; font-weight: 600; }
+.mono { font-family: 'Geist Mono', monospace; }
+.preview-banner {
+  background: var(--ink); color: #fff; text-align: center;
+  padding: 12px; font-size: 13px; font-weight: 500;
+}
+.phone-frame {
+  max-width: 420px; margin: 24px auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+}
+/* Header */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg-surface); border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header .logo { font-weight: 700; font-size: 14px; letter-spacing: 0.05em; }
+.header .rating { font-size: 11px; color: var(--honey-ink); margin-top: 2px; }
+.call-btn {
+  background: var(--whatsapp); color: #fff;
+  padding: 6px 14px; border-radius: 6px;
+  font-size: 13px; font-weight: 500; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+/* NAFDAC banner */
+.nafdac-banner {
+  background: var(--mint-bg); color: var(--mint-ink);
+  padding: 10px 16px; font-size: 12px; font-weight: 600;
+  text-align: center;
+}
+/* Hero */
+.hero {
+  background: var(--bg-muted);
+  padding: 32px 20px 28px;
+}
+.hero h1 {
+  font-family: 'Newsreader', serif; font-weight: 600;
+  font-size: 38px; line-height: 1.1;
+  letter-spacing: -0.015em; color: var(--ink);
+  margin-bottom: 16px;
+}
+.hero .subhead {
+  font-size: 14px; color: var(--ink-secondary);
+  line-height: 1.55; margin-bottom: 20px;
+}
+.hero .product-frame {
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px; margin-bottom: 20px;
+  text-align: center; overflow: hidden;
+}
+.hero .product-frame img { max-width: 100%; height: auto; border-radius: 8px; }
+.trust-badges {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin-bottom: 20px;
+}
+.trust-badge {
+  background: var(--mint-bg); color: var(--mint-ink);
+  padding: 12px 8px; border-radius: 8px;
+  font-size: 11px; font-weight: 600; text-align: center; line-height: 1.3;
+}
+.btn { display: block; width: 100%; padding: 14px; font-size: 15px; font-weight: 500;
+  border-radius: 8px; border: none; cursor: pointer; text-align: center;
+  font-family: inherit; transition: all 200ms cubic-bezier(.16,1,.3,1); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--cta); color: #fff; }
+.btn-primary:hover { background: var(--cta-hover); }
+.btn-whatsapp { background: var(--whatsapp); color: #fff; margin-top: 10px; }
+section { padding: 40px 20px; }
+section.alt { background: var(--bg-canvas); }
+section h2 {
+  font-family: 'Newsreader', serif; font-weight: 600;
+  font-size: 26px; line-height: 1.15; letter-spacing: -0.015em;
+  margin-bottom: 16px;
+}
+.social-proof {
+  background: var(--honey-bg); padding: 16px 20px; text-align: center;
+}
+.social-proof .stars { color: var(--honey-ink); font-weight: 700; font-size: 14px; }
+.social-proof .quote { color: var(--ink-secondary); font-size: 12px; margin-top: 4px; font-style: italic; }
+/* Pain agitation */
+.pain-list { margin-top: 16px; }
+.pain-list li {
+  list-style: none; padding: 8px 0;
+  font-size: 14px; color: var(--ink-secondary);
+  border-bottom: 1px solid var(--border);
+}
+.pain-list li:before {
+  content: '— '; color: var(--coral-ink); font-weight: 700; margin-right: 4px;
+}
+/* Ingredients grid */
+.ingredients { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.ingredient {
+  background: var(--bg-muted); border-radius: 8px; padding: 14px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.ingredient .leaf { font-size: 18px; flex-shrink: 0; }
+.ingredient .body .name { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+.ingredient .body .desc { font-size: 11px; color: var(--ink-secondary); }
+/* Steps */
+.steps { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+.step { display: flex; gap: 14px; }
+.step .num {
+  flex-shrink: 0; width: 36px; height: 36px;
+  background: var(--cta); color: #fff;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+.step .body .title { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.step .body .desc { font-size: 12px; color: var(--ink-secondary); }
+/* Bundles */
+.bundles { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.bundle {
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative;
+}
+.bundle.popular { border-color: var(--honey-ink); border-width: 2px; }
+.bundle.recommended { border-color: var(--mint-ink); border-width: 2px; }
+.bundle .ribbon {
+  position: absolute; top: -10px; right: 16px;
+  padding: 4px 10px; border-radius: 4px;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+}
+.bundle.popular .ribbon { background: var(--honey-bg); color: var(--honey-ink); }
+.bundle.recommended .ribbon { background: var(--mint-bg); color: var(--mint-ink); }
+.bundle .qty { font-size: 11px; color: var(--ink-secondary); font-weight: 600; }
+.bundle .price { font-family: 'Geist Mono', monospace; font-size: 22px; font-weight: 700; margin: 2px 0; }
+.bundle .save { font-size: 11px; font-weight: 700; }
+.bundle.popular .save { color: var(--honey-ink); }
+.bundle.recommended .save { color: var(--mint-ink); }
+.bundle .tag { font-size: 11px; color: var(--ink-tertiary); margin-top: 2px; }
+.bundle .select { font-size: 12px; font-weight: 600; color: var(--cta); }
+/* Testimonials WhatsApp slider */
+.testimonials-wrap { background: var(--wa-chat); padding: 14px; border-radius: 12px; margin-top: 16px; }
+.wa-header {
+  background: var(--wa-dark); color: #fff;
+  padding: 10px 14px; border-radius: 8px 8px 0 0;
+  font-size: 12px; font-weight: 600; margin: -14px -14px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.wa-header-left { display: flex; align-items: center; gap: 8px; }
+.wa-header-nav { display: flex; gap: 8px; align-items: center; font-size: 11px; }
+.wa-header-nav button {
+  background: transparent; border: 1px solid rgba(255,255,255,0.3);
+  color: #fff; border-radius: 999px; width: 22px; height: 22px;
+  cursor: pointer; font-size: 12px; line-height: 0; padding: 0;
+}
+.wa-bubble {
+  background: #fff; padding: 10px 12px; border-radius: 12px;
+  margin-bottom: 10px; max-width: 92%;
+  box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+  display: none;
+}
+.wa-bubble.active { display: block; }
+.wa-bubble .name { color: var(--whatsapp); font-weight: 600; font-size: 12px; margin-bottom: 4px; }
+.wa-bubble .msg { font-size: 12px; color: var(--ink); line-height: 1.5; }
+.wa-bubble .meta { font-size: 9px; color: var(--ink-tertiary); margin-top: 4px; text-align: right; }
+.wa-bubble .stars { color: var(--honey-ink); font-size: 11px; margin-top: 4px; }
+.slider-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.slider-dots .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(0,0,0,0.15); cursor: pointer; transition: all .2s;
+}
+.slider-dots .dot.active { background: var(--whatsapp); width: 18px; border-radius: 999px; }
+/* Risk reversal */
+.risk-reversal {
+  background: var(--mint-bg); padding: 28px 20px;
+  border-radius: 12px; text-align: center;
+}
+.risk-reversal h3 {
+  font-family: 'Newsreader', serif; font-weight: 600;
+  font-size: 22px; color: var(--mint-ink); margin-bottom: 12px;
+}
+.risk-reversal p { font-size: 13px; color: var(--ink); line-height: 1.6; }
+.risk-reversal .closer { font-weight: 700; color: var(--mint-ink); margin-top: 14px; font-size: 13px; }
+/* FAQ */
+.faq-list { margin-top: 16px; }
+.faq-item {
+  border-bottom: 1px solid var(--border); padding: 16px 0; cursor: pointer;
+}
+.faq-item .q { display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; font-weight: 500; }
+.faq-item .toggle { font-size: 18px; color: var(--ink-secondary); transition: transform 200ms; }
+.faq-item .a { display: none; font-size: 12px; color: var(--ink-secondary);
+  line-height: 1.6; margin-top: 10px; }
+.faq-item.open .a { display: block; }
+.faq-item.open .toggle { transform: rotate(45deg); }
+/* Form */
+.form-section { background: var(--bg-canvas); }
+.form-section .badge { display: inline-block; background: var(--mint-bg); color: var(--mint-ink);
+  padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px; }
+.form-field { margin-bottom: 14px; }
+.form-field label { display: block; font-size: 12px; color: var(--ink-secondary);
+  margin-bottom: 6px; font-weight: 500; }
+.form-field input, .form-field textarea, .form-field select {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff;
+}
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus {
+  outline: none; border-color: var(--cta); box-shadow: 0 0 0 3px rgba(168,88,22,0.08);
+}
+.qty-radios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.qty-radios label {
+  border: 1px solid var(--border); padding: 12px; text-align: center;
+  border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 200ms;
+}
+.qty-radios input { display: none; }
+.qty-radios input:checked + label, .qty-radios label.selected {
+  border-color: var(--cta); background: var(--cta); color: #fff;
+}
+.form-microcopy { font-size: 11px; color: var(--ink-tertiary); text-align: center; margin-top: 12px; }
+/* Final urgency */
+.final-urgency {
+  background: var(--coral-bg); color: var(--coral-ink);
+  padding: 18px 20px; text-align: center;
+}
+.final-urgency .strong { font-weight: 700; font-size: 13px; }
+.final-urgency .sub { font-size: 11px; color: var(--ink-secondary); margin-top: 4px; }
+/* Footer */
+footer {
+  background: var(--bg-canvas); padding: 28px 20px;
+  text-align: center; border-top: 1px solid var(--border);
+}
+footer .brand { font-weight: 700; letter-spacing: 0.05em; font-size: 14px; margin-bottom: 6px; }
+footer .nafdac-mark { background: var(--mint-bg); color: var(--mint-ink);
+  padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700;
+  display: inline-block; margin-bottom: 12px; }
+footer .contact { font-size: 12px; color: var(--ink-secondary); margin-bottom: 12px; }
+footer .precaution {
+  font-size: 10px; color: var(--ink-tertiary);
+  background: #fff; padding: 10px; border-radius: 8px;
+  border: 1px solid var(--border); line-height: 1.5; margin: 12px 0;
+}
+footer .links { font-size: 11px; color: var(--ink-tertiary); }
+/* Sticky mobile CTA */
+.sticky-cta {
+  background: var(--bg-surface); border-top: 1px solid var(--border);
+  padding: 12px 16px; display: flex; gap: 8px;
+  position: sticky; bottom: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+}
+.sticky-cta .btn-primary { flex: 1; padding: 12px; font-size: 14px; }
+.sticky-cta .wa-icon-btn {
+  width: 46px; height: 46px; background: var(--whatsapp); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; text-decoration: none;
+}
+.section-label {
+  font-size: 10px; color: var(--ink-tertiary);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">
+  Varna Health — GiREED Capsules — Visual Wireframe (Warm Apothecary, Mobile-first, NAFDAC-compliant)
+</div>
+
+<div class="phone-frame">
+
+  <header class="header">
+    <div>
+      <div class="logo">VARNA HEALTH</div>
+      <div class="rating">★★★★★  1,000+ wellness customers</div>
+    </div>
+    <button class="call-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+      Call
+    </button>
+  </header>
+
+  <div class="nafdac-banner">✓ NAFDAC approved · Free consultation included with every order</div>
+
+  <section class="hero">
+    <h1 class="serif">Natural Ayurvedic relief for ulcer symptoms.</h1>
+    <p class="subhead">GiREED Capsules — supports digestive healing for people living with peptic, gastric, stomach, mouth, and H-pylori ulcer symptoms.</p>
+
+    <div class="product-frame">
+      <img src="../public/images/hero-bottle-front-back.jpeg" alt="GiREED Capsules front and back of bottle">
+    </div>
+
+    <div class="trust-badges">
+      <div class="trust-badge">NAFDAC<br>approved</div>
+      <div class="trust-badge">Pay on<br>Delivery</div>
+      <div class="trust-badge">Free<br>Consultation</div>
+    </div>
+
+    <button class="btn btn-primary">Order Now — Pay on Delivery</button>
+    <button class="btn btn-whatsapp">Talk to Our Consultant on WhatsApp</button>
+  </section>
+
+  <div class="social-proof">
+    <div class="stars">★★★★★ 4.9 / 5 — from 1,000+ customers</div>
+    <div class="quote">"My ulcer pain reduced in the first 4 weeks." — Mr. Adewale</div>
+  </div>
+
+  <section>
+    <div class="section-label">Are you experiencing</div>
+    <h2 class="serif">If you've ever...</h2>
+    <ul class="pain-list">
+      <li>Woken up at midnight with sharp stomach pain</li>
+      <li>Worried about what food will trigger you next</li>
+      <li>Felt bloating, nausea, or burning every day</li>
+      <li>Tried antacids and PPIs that only relieve briefly</li>
+    </ul>
+    <p style="font-size: 14px; font-weight: 600; margin-top: 18px;">You're not alone. And there's a natural option.</p>
+  </section>
+
+  <section class="alt">
+    <div class="section-label">What is GiREED?</div>
+    <h2 class="serif">A natural Ayurvedic capsule made in India.</h2>
+    <p style="font-size: 14px; color: var(--ink-secondary); line-height: 1.65; margin-top: 8px;">
+      GiREED is made from 5 ingredients used in Ayurvedic tradition for centuries to support digestive healing. NAFDAC-approved. Distributed in Nigeria by Varna Services Limited.
+    </p>
+    <div class="product-frame" style="margin-top: 20px;">
+      <img src="../public/images/bundle-1-bottle.jpeg" alt="Single GiREED bottle">
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Ingredients</div>
+    <h2 class="serif">What's inside each capsule</h2>
+    <div class="ingredients">
+      <div class="ingredient">
+        <span class="leaf">🌿</span>
+        <div class="body"><div class="name">Aloe Vera</div><div class="desc">Soothes the stomach lining</div></div>
+      </div>
+      <div class="ingredient">
+        <span class="leaf">🌿</span>
+        <div class="body"><div class="name">Licorice (Yashtimadhu)</div><div class="desc">Helps reduce inflammation</div></div>
+      </div>
+      <div class="ingredient">
+        <span class="leaf">🌿</span>
+        <div class="body"><div class="name">Indian Frankincense</div><div class="desc">Anti-inflammatory support</div></div>
+      </div>
+      <div class="ingredient">
+        <span class="leaf">🌿</span>
+        <div class="body"><div class="name">Guduchi</div><div class="desc">Immune & digestive support</div></div>
+      </div>
+      <div class="ingredient">
+        <span class="leaf">🌿</span>
+        <div class="body"><div class="name">Triphala</div><div class="desc">Aids gentle digestion</div></div>
+      </div>
+    </div>
+    <p style="font-size: 11px; color: var(--ink-tertiary); margin-top: 14px; line-height: 1.5;">
+      Each bottle contains 120 capsules (350mg). 90-day treatment plan recommended.
+    </p>
+  </section>
+
+  <section class="alt">
+    <div class="section-label">How it works</div>
+    <h2 class="serif">3 simple steps to your first bottle</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div class="body">
+          <div class="title">Place your order</div>
+          <div class="desc">Fill the short form below. No payment required upfront.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div class="body">
+          <div class="title">We deliver in 24-72 hours</div>
+          <div class="desc">Lagos: 24 hours. Other states: 2-3 days.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div class="body">
+          <div class="title">Pay on delivery + get your consultation</div>
+          <div class="desc">Inspect the bottle, pay the rider. Then talk to our consultant for your free diet plan.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Choose your plan</div>
+    <h2 class="serif">Order one bottle. Or save more with a treatment plan.</h2>
+    <p style="font-size: 12px; color: var(--ink-secondary); margin-top: 4px;">Pay on delivery · Free shipping · Each bottle: 120 capsules.</p>
+    <div class="bundles">
+      <div class="bundle">
+        <div>
+          <div class="qty">1 BOTTLE · TRIAL</div>
+          <div class="price mono">₦25,000</div>
+          <div class="tag">Try it first</div>
+        </div>
+        <div class="select">Select →</div>
+      </div>
+      <div class="bundle popular">
+        <span class="ribbon">POPULAR</span>
+        <div>
+          <div class="qty">2 BOTTLES</div>
+          <div class="price mono">₦45,000</div>
+          <div class="save">Save ₦5,000</div>
+          <div class="tag">Where most start</div>
+        </div>
+        <div class="select">Select →</div>
+      </div>
+      <div class="bundle recommended">
+        <span class="ribbon">RECOMMENDED</span>
+        <div>
+          <div class="qty">3 BOTTLES · FULL 90-DAY PLAN</div>
+          <div class="price mono">₦60,000</div>
+          <div class="save">Save ₦15,000</div>
+          <div class="tag">Best for full recovery</div>
+        </div>
+        <div class="select">Select →</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="section-label">Testimonials</div>
+    <h2 class="serif">What customers are saying</h2>
+    <div class="testimonials-wrap">
+      <div class="wa-header">
+        <div class="wa-header-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp · Customer Reviews
+        </div>
+        <div class="wa-header-nav">
+          <button onclick="slideTestimonial(-1)">‹</button>
+          <span><span id="t-current">1</span> / 5</span>
+          <button onclick="slideTestimonial(1)">›</button>
+        </div>
+      </div>
+      <div class="wa-bubble active">
+        <div class="name">Mr. Adewale Majiyagbe</div>
+        <div class="msg">After 10 years with ulcer, I felt real relief in the first 4 weeks of GiREED. By 12 weeks, the discomfort was gone. Took the full 3 bottles.</div>
+        <div class="stars">★★★★★</div>
+        <div class="meta">11:42 ✓✓</div>
+      </div>
+      <div class="wa-bubble">
+        <div class="name">Mr. Fishinton (Edo)</div>
+        <div class="msg">I was skeptical at first. Bought 3 months. My recent check showed major improvement. Sticking with it. Worth every naira.</div>
+        <div class="stars">★★★★★</div>
+        <div class="meta">3:18 ✓✓</div>
+      </div>
+      <div class="wa-bubble">
+        <div class="name">Mrs. Ozimede (Kwara)</div>
+        <div class="msg">I had lost trust in buying products online — too many disappointments. Glad I gave GiREED a shot. It actually worked for me. Keep up the good work.</div>
+        <div class="stars">★★★★★</div>
+        <div class="meta">9:07 ✓✓</div>
+      </div>
+      <div class="wa-bubble">
+        <div class="name">AbdulSalam Nana Aisha (Sokoto)</div>
+        <div class="msg">For 6 years I couldn't go out with my husband. After GiREED, I move around freely with him. Marriage saved. Thank you Varna.</div>
+        <div class="stars">★★★★★</div>
+        <div class="meta">6:54 ✓✓</div>
+      </div>
+      <div class="wa-bubble">
+        <div class="name">Mr. Bassey Francis (Uyo)</div>
+        <div class="msg">I slept comfortably the first night I took it. No waking up to those excruciating pains. Already getting more for family who have ulcer.</div>
+        <div class="stars">★★★★★</div>
+        <div class="meta">8:31 ✓✓</div>
+      </div>
+      <div class="slider-dots">
+        <span class="dot active" onclick="goToTestimonial(0)"></span>
+        <span class="dot" onclick="goToTestimonial(1)"></span>
+        <span class="dot" onclick="goToTestimonial(2)"></span>
+        <span class="dot" onclick="goToTestimonial(3)"></span>
+        <span class="dot" onclick="goToTestimonial(4)"></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="risk-reversal">
+      <h3 class="serif">Pay only when it arrives.</h3>
+      <p>Inspect the bottle, check the seal, confirm the NAFDAC marking — then pay the rider.<br>Not satisfied with what arrives? Don't pay.</p>
+      <div class="closer">+ Free consultation with every order</div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="section-label">FAQ</div>
+    <h2 class="serif">Frequently asked questions</h2>
+    <div class="faq-list">
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="q">Is GiREED safe to take with my current medication?<span class="toggle">+</span></div>
+        <div class="a">GiREED is a natural Ayurvedic supplement. If you are currently taking prescribed medication, especially blood thinners or antibiotics, we recommend consulting your doctor before starting. Our consultant can also discuss your specific case when you receive the product.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="q">How long before I notice improvement?<span class="toggle">+</span></div>
+        <div class="a">Results vary by individual. Many customers report feeling symptom relief within the first 2-4 weeks. The full 90-day plan (3 bottles) is recommended for those wanting comprehensive support.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="q">What's the difference between 1, 2, and 3 bottles?<span class="toggle">+</span></div>
+        <div class="a">1 bottle = ~30 day trial. 2 bottles = better continuity. 3 bottles = the full 90-day Ayurvedic protocol our consultant recommends for severe or long-standing cases.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="q">Is there a guarantee?<span class="toggle">+</span></div>
+        <div class="a">Yes — Pay on Delivery. You only pay when the rider hands you the package. Inspect it, check the seal, confirm the NAFDAC marking. If you're not satisfied with what arrives, don't pay.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="q">Can pregnant women take this?<span class="toggle">+</span></div>
+        <div class="a">No. GiREED is not recommended for pregnant or breastfeeding women. Please consult your doctor for alternative care.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="q">What's the delivery cost?<span class="toggle">+</span></div>
+        <div class="a">Free. We cover delivery anywhere in Nigeria. Lagos: 24 hours. Other states: 2-3 business days. Cameroon delivery via waybill.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="order-form">
+    <span class="badge">Order form</span>
+    <h2 class="serif">Place your order</h2>
+    <p style="font-size: 13px; color: var(--mint-ink); font-weight: 500; margin-bottom: 20px;">Pay when it arrives · Free consultation included</p>
+
+    <div class="form-field"><label>Full name</label><input type="text"></div>
+    <div class="form-field"><label>Phone number (we'll call to confirm)</label><input type="tel"></div>
+    <div class="form-field"><label>Delivery address</label><textarea></textarea></div>
+    <div class="form-field">
+      <label>City & state</label>
+      <input type="text" placeholder="City" style="margin-bottom: 8px;">
+      <select><option>Select state</option><option>Lagos</option><option>Abuja FCT</option><option>Rivers</option><option>Oyo</option><option>Kano</option></select>
+    </div>
+    <div class="form-field">
+      <label>How many bottles?</label>
+      <div class="qty-radios">
+        <input type="radio" id="q1" name="qty" checked><label for="q1" class="selected">1 bottle<br><span style="font-size:10px;opacity:.7">₦25,000</span></label>
+        <input type="radio" id="q2" name="qty"><label for="q2">2 bottles<br><span style="font-size:10px;opacity:.7">₦45,000</span></label>
+        <input type="radio" id="q3" name="qty"><label for="q3">3 bottles<br><span style="font-size:10px;opacity:.7">₦60,000</span></label>
+      </div>
+    </div>
+    <button class="btn btn-primary">Order Now — Pay on Delivery</button>
+    <p class="form-microcopy">Your details stay with us. Never shared. Never spammed.</p>
+  </section>
+
+  <div class="final-urgency">
+    <div class="strong">Order before 5pm for same-day Lagos dispatch.</div>
+    <div class="sub">Or chat us on WhatsApp: 0704 700 0536</div>
+  </div>
+
+  <footer>
+    <div class="brand">VARNA HEALTH</div>
+    <div class="nafdac-mark">✓ NAFDAC APPROVED</div>
+    <div class="contact">Varna Services Limited · Ilorin, Kwara<br>0704 700 0536 · support@varna.com.ng</div>
+    <div class="precaution">
+      <b>Precaution:</b> Consult a healthcare professional before use, especially if you have a medical condition or are taking other medications. Not for pregnant or breastfeeding women. Keep out of reach of children.
+    </div>
+    <div class="links">Privacy · Shipping · Terms · FAQ · Blog</div>
+  </footer>
+
+  <div class="sticky-cta">
+    <button class="btn btn-primary" onclick="document.getElementById('order-form').scrollIntoView({behavior:'smooth'})">Order Now — Pay on Delivery</button>
+    <a href="https://wa.me/2347047000536" class="wa-icon-btn" aria-label="WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+  </div>
+
+</div>
+
+<div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
+  Varna Health · Visual wireframe · Open in browser to see live styling
+</div>
+
+<script>
+let testimonialIdx = 0;
+const bubbles = document.querySelectorAll('.wa-bubble');
+const dots = document.querySelectorAll('.slider-dots .dot');
+function showTestimonial(i) {
+  bubbles.forEach((b, idx) => b.classList.toggle('active', idx === i));
+  dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+  document.getElementById('t-current').textContent = i + 1;
+}
+function slideTestimonial(delta) {
+  testimonialIdx = (testimonialIdx + delta + bubbles.length) % bubbles.length;
+  showTestimonial(testimonialIdx);
+}
+function goToTestimonial(i) {
+  testimonialIdx = i;
+  showTestimonial(i);
+}
+// Auto-rotate every 6s
+setInterval(() => slideTestimonial(1), 6000);
+</script>
+
+</body>
+</html>
