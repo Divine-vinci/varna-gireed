@@ -195,12 +195,13 @@ Build a single-page direct-response funnel that:
 | 7 | `<Ingredients />` | 5-card grid | Aloe Vera, Licorice, etc. |
 | 8 | `<HowItWorks />` | 3-step | Order → Deliver → Pay+Consult |
 | 9 | `<BundleOffer />` | 3 quantity cards | 1 Trial / 2 Popular / 3 Recommended |
-| 10 | `<TestimonialSlider />` | WhatsApp bubble carousel | 5 testimonials, auto-rotate + arrows + dots |
-| 11 | `<RiskReversal />` | Mint block | POD + free consultation |
-| 12 | `<FAQ />` | Accordion (6 items) | Medication safety, pregnancy, delivery cost, etc. |
-| 13 | `<OrderForm />` | 5 fields | Submits to `/api/orders` |
-| 14 | `<FinalUrgency />` | Coral strip | "Order before 5pm" |
-| 15 | `<Footer />` | Contact + NAFDAC + precaution | Required disclaimer |
+| 10 | `<VideoTestimonials />` | 3 YouTube videos | Lite-embed (thumbnail → click to play) for fast 3G load |
+| 11 | `<TestimonialSlider />` | WhatsApp bubble carousel | 5 text testimonials, auto-rotate + arrows + dots |
+| 12 | `<RiskReversal />` | Mint block | POD + free consultation |
+| 13 | `<FAQ />` | Accordion (6 items) | Medication safety, pregnancy, delivery cost, etc. |
+| 14 | `<OrderForm />` | 5 fields | Submits to `/api/orders` |
+| 15 | `<FinalUrgency />` | Coral strip | "Order before 5pm" |
+| 16 | `<Footer />` | Contact + NAFDAC + precaution | Required disclaimer |
 | ∞ | `<StickyMobileCTA />` | Bottom fixed | Order + WhatsApp |
 | ∞ | `<FloatingWhatsApp />` | Bottom-right fixed | All viewports |
 
@@ -298,6 +299,7 @@ const PRICING = {
 | Total page weight (initial) | <500 KB |
 | Hero image | <100 KB (WebP via `next/image`) |
 | Total JS | <100 KB gzipped |
+| Video testimonials | **Lite YouTube pattern** — thumbnail (~30 KB each) until user clicks. Full iframe (~500 KB) only loads on user interaction. Critical for 3G mobile. |
 | Lighthouse: Performance | ≥85 |
 | Lighthouse: Accessibility | ≥95 |
 | Lighthouse: SEO | ≥95 |

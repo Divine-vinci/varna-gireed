@@ -174,6 +174,50 @@ section h2 {
 .bundle.recommended .save { color: var(--mint-ink); }
 .bundle .tag { font-size: 11px; color: var(--ink-tertiary); margin-top: 2px; }
 .bundle .select { font-size: 12px; font-weight: 600; color: var(--cta); }
+/* Video testimonials (lite YouTube embed) */
+.video-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+@media (min-width: 768px) {
+  .video-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.video-card {
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.video-player {
+  position: relative; aspect-ratio: 16 / 9; background: #000;
+  overflow: hidden; cursor: pointer;
+}
+.video-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-overlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.15);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 200ms;
+}
+.video-player:hover .video-overlay { background: rgba(0,0,0,0.25); }
+.video-play-btn {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  transition: transform 200ms cubic-bezier(.16,1,.3,1);
+  color: var(--cta);
+}
+.video-player:hover .video-play-btn { transform: scale(1.06); }
+.video-play-btn svg { margin-left: 3px; }
+.video-tap-hint {
+  position: absolute; bottom: 8px; left: 12px;
+  color: #fff; font-size: 11px; font-weight: 500;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+.video-meta { padding: 14px; }
+.video-caption {
+  font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4;
+}
+.video-sublabel { font-size: 11px; color: var(--ink-tertiary); margin-top: 3px; }
+.video-player iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+
 /* Testimonials WhatsApp slider */
 .testimonials-wrap { background: var(--wa-chat); padding: 14px; border-radius: 12px; margin-top: 16px; }
 .wa-header {
@@ -457,6 +501,61 @@ footer .links { font-size: 11px; color: var(--ink-tertiary); }
     </div>
   </section>
 
+  <section>
+    <div class="section-label">Real customer stories</div>
+    <h2 class="serif">Hear directly from people who've used GiREED.</h2>
+    <p style="font-size: 12px; color: var(--ink-secondary); margin-top: 4px;">Tap any video to play.</p>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-player" data-id="5lQAHeCVlj8" onclick="playVideo(this)">
+          <img class="video-thumb" src="https://i.ytimg.com/vi/5lQAHeCVlj8/hqdefault.jpg" alt="Mr Audu's experience">
+          <div class="video-overlay">
+            <span class="video-play-btn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </div>
+          <span class="video-tap-hint">Tap to play</span>
+        </div>
+        <div class="video-meta">
+          <div class="video-caption">Mr Audu's experience</div>
+          <div class="video-sublabel">Real customer story</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-player" data-id="txl8Xk7GLc4" onclick="playVideo(this)">
+          <img class="video-thumb" src="https://i.ytimg.com/vi/txl8Xk7GLc4/hqdefault.jpg" alt="A customer's experience">
+          <div class="video-overlay">
+            <span class="video-play-btn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </div>
+          <span class="video-tap-hint">Tap to play</span>
+        </div>
+        <div class="video-meta">
+          <div class="video-caption">A customer's experience</div>
+          <div class="video-sublabel">Real customer story</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-player" data-id="25ptYA9Gh00" onclick="playVideo(this)">
+          <img class="video-thumb" src="https://i.ytimg.com/vi/25ptYA9Gh00/hqdefault.jpg" alt="Another customer's story">
+          <div class="video-overlay">
+            <span class="video-play-btn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </div>
+          <span class="video-tap-hint">Tap to play</span>
+        </div>
+        <div class="video-meta">
+          <div class="video-caption">Another customer's story</div>
+          <div class="video-sublabel">Real customer story</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="alt">
     <div class="section-label">Testimonials</div>
     <h2 class="serif">What customers are saying</h2>
@@ -605,6 +704,14 @@ footer .links { font-size: 11px; color: var(--ink-tertiary); }
 </div>
 
 <script>
+// Lite YouTube embed — swap thumbnail for iframe on click
+function playVideo(player) {
+  const id = player.getAttribute('data-id');
+  if (!id || player.dataset.loaded) return;
+  player.dataset.loaded = '1';
+  player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="Customer testimonial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+}
+
 let testimonialIdx = 0;
 const bubbles = document.querySelectorAll('.wa-bubble');
 const dots = document.querySelectorAll('.slider-dots .dot');

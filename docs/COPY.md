@@ -196,7 +196,43 @@ If anything needs to change, update this file first.
 
 ---
 
-## 10. Testimonial Slider
+## 10. Video Testimonials (NEW)
+
+### Section label
+> Real customer stories
+
+### Header
+> **Hear directly from people who've used GiREED.**
+
+### Sub-line
+> Tap any video to play.
+
+### Layout
+- **Mobile:** Vertical stack of 3 cards, full-width
+- **Desktop:** 3-column equal grid
+- Each video shows a thumbnail + amber play button until clicked (lite YouTube embed pattern — keeps page fast on 3G)
+
+### Video 1
+- **YouTube ID:** `5lQAHeCVlj8`
+- **Caption (our label):** Mr Audu's experience
+- **Sublabel:** Real customer story
+
+### Video 2
+- **YouTube ID:** `txl8Xk7GLc4`
+- **Caption (our label):** A customer's experience
+- **Sublabel:** Real customer story
+
+### Video 3
+- **YouTube ID:** `25ptYA9Gh00`
+- **Caption (our label):** Another customer's story
+- **Sublabel:** Real customer story
+
+### ⚠️ Compliance note for client
+Video #3's title on YouTube currently reads "Her Ulcer Got Eradicated without relapse after taking GiREED Capsules". The word "Eradicated" + "without relapse" is non-compliant for NAFDAC / Meta health-ad policy. **Recommend renaming on YouTube** to something like "Her experience with GiREED Capsules" to remove all risk. The YouTube title doesn't appear on our page — only inside YouTube's player when paused — but if the video is ever embedded or shared elsewhere, it carries the risky language with it.
+
+---
+
+## 11. Testimonial Slider
 
 ### Section label
 > Testimonials
@@ -228,7 +264,7 @@ If anything needs to change, update this file first.
 
 ---
 
-## 11. Risk Reversal
+## 12. Risk Reversal
 
 ### Header
 > **Pay only when it arrives.**
@@ -242,7 +278,7 @@ If anything needs to change, update this file first.
 
 ---
 
-## 12. FAQ (placed BEFORE the order form)
+## 13. FAQ (placed BEFORE the order form)
 
 ### Section label
 > FAQ
@@ -270,7 +306,7 @@ Free. We cover delivery anywhere in Nigeria. Lagos: 24 hours. Other states: 2-3 
 
 ---
 
-## 13. Order Form
+## 14. Order Form
 
 ### Header
 > **Place your order**
@@ -296,7 +332,7 @@ Free. We cover delivery anywhere in Nigeria. Lagos: 24 hours. Other states: 2-3 
 
 ---
 
-## 14. Final Urgency Banner
+## 15. Final Urgency Banner
 
 ### Primary line
 > **Order before 5pm for same-day Lagos dispatch.**
@@ -306,7 +342,7 @@ Free. We cover delivery anywhere in Nigeria. Lagos: 24 hours. Other states: 2-3 
 
 ---
 
-## 15. Footer
+## 16. Footer
 
 ```
 VARNA HEALTH
@@ -325,14 +361,14 @@ Ilorin, Kwara State, Nigeria
 
 ---
 
-## 16. Sticky Mobile CTA (fixed bottom)
+## 17. Sticky Mobile CTA (fixed bottom)
 
 - Primary button (left, flex-1): **Order Now — Pay on Delivery**
 - WhatsApp icon button (right, 46×46)
 
 ---
 
-## 17. Thank You Page (`/thank-you/[orderId]`)
+## 18. Thank You Page (`/thank-you/[orderId]`)
 
 ### Header
 > **Order received — thank you!**
@@ -359,7 +395,7 @@ Ilorin, Kwara State, Nigeria
 
 ---
 
-## 18. Meta tags (SEO + social shares)
+## 19. Meta tags (SEO + social shares)
 
 ### Page title
 ```
@@ -381,7 +417,7 @@ og:url         https://gireed.varna.com.ng/
 
 ---
 
-## 19. Error states (form & API)
+## 20. Error states (form & API)
 
 | Scenario | User-facing message |
 |---|---|
@@ -392,7 +428,7 @@ og:url         https://gireed.varna.com.ng/
 
 ---
 
-## 20. Facebook/Instagram ad copy (message-match for traffic)
+## 21. Facebook/Instagram ad copy (message-match for traffic)
 
 These should appear in ad creatives. When users land, the headline reinforces what they saw.
 

@@ -45,6 +45,7 @@ mkdir -p app/api/orders components lib
 cp templates/api-orders-route.ts ./app/api/orders/route.ts
 cp templates/StickyMobileCTA.tsx ./components/StickyMobileCTA.tsx
 cp templates/TestimonialSlider.tsx ./components/TestimonialSlider.tsx
+cp templates/VideoTestimonials.tsx ./components/VideoTestimonials.tsx
 npm install @supabase/supabase-js resend geist
 ```
 
@@ -72,7 +73,7 @@ Build in this order:
 1. `Hero.tsx`
 2. `OrderForm.tsx` + wire to `/api/orders`
 3. `ThankYou` page at `app/thank-you/[id]/page.tsx`
-4. Remaining sections: `NafdacBanner`, `SocialProofStrip`, `PainAgitation`, `SolutionIntro`, `Ingredients`, `HowItWorks`, `BundleOffer`, `TestimonialSlider`, `RiskReversal`, `FAQ`, `FinalUrgency`, `Footer`
+4. Remaining sections: `NafdacBanner`, `SocialProofStrip`, `PainAgitation`, `SolutionIntro`, `Ingredients`, `HowItWorks`, `BundleOffer`, `VideoTestimonials`, `TestimonialSlider`, `RiskReversal`, `FAQ`, `FinalUrgency`, `Footer`
 5. `StickyMobileCTA.tsx` (already in `templates/`)
 6. `FloatingWhatsApp.tsx`
 7. Layout + metadata
@@ -176,7 +177,8 @@ Set env vars in Vercel dashboard. Point landing subdomain (e.g., `gireed.varna.c
 | `Ingredients.tsx` | 5-card grid |
 | `HowItWorks.tsx` | 3-step (Order → Deliver → Pay+Consult) |
 | `BundleOffer.tsx` | 3 quantity cards (Trial / Popular / Recommended) |
-| `TestimonialSlider.tsx` | WhatsApp bubble carousel — 5 testimonials, auto-rotate |
+| `VideoTestimonials.tsx` | 3 YouTube video testimonials, lite-embed pattern (thumb → click to play) |
+| `TestimonialSlider.tsx` | WhatsApp bubble carousel — 5 text testimonials, auto-rotate |
 | `RiskReversal.tsx` | Mint block — POD + free consultation |
 | `FAQ.tsx` | Accordion — 6 questions (incl. pregnancy/medication safety) |
 | `OrderForm.tsx` | 5-field form → `POST /api/orders` |
